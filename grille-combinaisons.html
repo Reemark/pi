@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grille de combinaisons</title>
+<style>
+  :root{
+    --bg: #F6F4EE;
+    --panel: #FFFFFF;
+    --line: #E6E1D3;
+    --ink: #1E2320;
+    --ink-dim: #767468;
+    --gold: #A8781F;
+    --gold-bg: #FBF0D9;
+    --teal: #0E7A6E;
+    --teal-bg: #E1F4F0;
+    --shadow: 0 1px 2px rgba(30,35,32,.04), 0 8px 20px rgba(30,35,32,.04);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:36px 16px 80px;
+  }
+  .app{width:100%;max-width:480px;}
+  header{margin-bottom:22px;}
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+    margin:0 0 8px;
+  }
+  h1{
+    font-size:26px;
+    margin:0 0 8px;
+    font-weight:700;
+    letter-spacing:-.015em;
+  }
+  .sub{
+    font-size:14px;
+    color:var(--ink-dim);
+    margin:0;
+    line-height:1.6;
+  }
+  .status{
+    margin-top:20px;
+    padding:14px 16px;
+    border-radius:14px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .status.ok{border-color:var(--teal);background:var(--teal-bg);}
+  .status.warn{border-color:var(--gold);background:var(--gold-bg);}
+  .status b{font-weight:700;}
+  .digits{
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:9px;
+  }
+  .digit{
+    aspect-ratio:1;
+    border-radius:14px;
+    border:1.5px solid var(--line);
+    background:var(--panel);
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    cursor:pointer;
+    user-select:none;
+    transition:transform .08s ease, background .15s ease, border-color .15s ease, color .15s ease;
+    color:var(--ink);
+    position:relative;
+  }
+  .digit:active{transform:scale(.94);}
+  .digit.on{
+    background:var(--gold-bg);
+    border-color:var(--gold);
+    color:var(--gold);
+  }
+  .digit.off{
+    color:#C4C0AF;
+    background:#EEEADC;
+    border-color:#E6E1D3;
+    box-shadow:none;
+  }
+  .digit.off::after{
+    content:"";
+    position:absolute;
+    width:58%;
+    height:2px;
+    background:#C4C0AF;
+    transform:rotate(-32deg);
+  }
+  .actions{
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+  }
+  .actions button{
+    flex:1;
+    padding:11px 0;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    color:var(--ink-dim);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .actions button:hover{color:var(--ink);border-color:#C9C4B0;}
+  section.result{margin-top:34px;}
+  .result-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:14px;
+    gap:10px;
+  }
+  .result-head h2{
+    font-size:16px;
+    margin:0;
+    font-weight:700;
+  }
+  .result-head .sub2{
+    font-size:12px;
+    color:var(--ink-dim);
+    margin:2px 0 0;
+  }
+  .result-head .count{
+    font-size:12px;
+    color:var(--ink-dim);
+  }
+  .copy-btn{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 14px;
+    border-radius:10px;
+    border:1px solid var(--gold);
+    background:var(--gold-bg);
+    color:var(--gold);
+    font-size:12.5px;
+    font-weight:700;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .copy-btn:hover{background:#F5E5BF;}
+  .copy-btn.done{border-color:var(--teal);background:var(--teal-bg);color:var(--teal);}
+  .grid{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px;
+    box-shadow:var(--shadow);
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+  }
+  .num{
+    padding:11px 0;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    background:#F2EFE5;
+    border:1px solid var(--line);
+    color:var(--ink);
+  }
+  .num.pair{
+    background:var(--teal-bg);
+    border-color:var(--teal);
+    color:var(--teal);
+  }
+  .empty{
+    padding:44px 16px;
+    text-align:center;
+    color:var(--ink-dim);
+    font-size:13px;
+    border:1px dashed var(--line);
+    border-radius:16px;
+    background:var(--panel);
+  }
+  .legend{
+    margin-top:14px;
+    display:flex;
+    gap:18px;
+    font-size:12px;
+    color:var(--ink-dim);
+  }
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block;}
+  .dot.n{background:#B8B4A6;}
+  .dot.t{background:var(--teal);}
+  .divider{
+    height:1px;
+    background:var(--line);
+    margin:36px 0 0;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <p class="eyebrow">Générateur de grille</p>
+    <h1>Décoche 4 chiffres</h1>
+    <p class="sub">Il reste 6 chiffres actifs. Le bloc 1 donne les 30 combinaisons, le bloc 2 les 6 doubles.</p>
+  </header>
+
+  <div class="status" id="status"></div>
+
+  <div class="digits" id="digits"></div>
+
+  <div class="actions">
+    <button id="resetBtn">Tout recocher</button>
+    <button id="autoBtn">Décocher au hasard</button>
+  </div>
+
+  <section class="result">
+    <div class="result-head">
+      <div>
+        <h2>Bloc 1 · Combinaisons</h2>
+        <p class="sub2">Les 30 combinaisons, sans les doubles.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="count" id="count30">0 / 30</span>
+        <button class="copy-btn" id="copyBtn30">Copier</button>
+      </div>
+    </div>
+    <div id="output30"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="result">
+    <div class="result-head">
+      <div>
+        <h2>Bloc 2 · Grille complète</h2>
+        <p class="sub2">Les 30 combinaisons plus les 6 doubles.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="count" id="count6">0 / 36</span>
+        <button class="copy-btn" id="copyBtn6">Copier</button>
+      </div>
+    </div>
+    <div id="output6"></div>
+  </section>
+</div>
+
+<script>
+  const digitsEl = document.getElementById('digits');
+  const statusEl = document.getElementById('status');
+  const output30El = document.getElementById('output30');
+  const output6El = document.getElementById('output6');
+  const count30El = document.getElementById('count30');
+  const count6El = document.getElementById('count6');
+  const copyBtn30 = document.getElementById('copyBtn30');
+  const copyBtn6 = document.getElementById('copyBtn6');
+
+  let active = new Set([0,1,2,3,4,5,6,7,8,9]);
+  let list30 = [];
+  let list6 = [];
+
+  function render(){
+    digitsEl.innerHTML = '';
+    for(let d=0; d<=9; d++){
+      const btn = document.createElement('div');
+      btn.className = 'digit ' + (active.has(d) ? 'on' : 'off');
+      btn.textContent = d;
+      btn.addEventListener('click', () => toggle(d));
+      digitsEl.appendChild(btn);
+    }
+
+    const remaining = active.size;
+    const offCount = 10 - remaining;
+
+    if(remaining === 6){
+      statusEl.className = 'status ok';
+      statusEl.innerHTML = '<span>6 chiffres actifs, prêt</span><b>' + offCount + '/4 décochés</b>';
+    } else if(remaining > 6){
+      statusEl.className = 'status warn';
+      statusEl.innerHTML = '<span>Décoche ' + (remaining - 6) + ' chiffre' + (remaining-6>1?'s':'') + ' de plus</span><b>' + offCount + '/4 décochés</b>';
+    } else {
+      statusEl.className = 'status warn';
+      statusEl.innerHTML = '<span>Trop de chiffres décochés, recoche ' + (6 - remaining) + '</span><b>' + offCount + '/4 décochés</b>';
+    }
+
+    renderOutput();
+  }
+
+  function toggle(d){
+    if(active.has(d)){
+      active.delete(d);
+    } else {
+      active.add(d);
+    }
+    render();
+  }
+
+  function resetCopyBtns(){
+    [copyBtn30, copyBtn6].forEach(b => {
+      b.classList.remove('done');
+      b.textContent = 'Copier';
+    });
+  }
+
+  function renderOutput(){
+    resetCopyBtns();
+
+    if(active.size !== 6){
+      output30El.innerHTML = '<div class="empty">Les combinaisons s\'affichent ici une fois 6 chiffres actifs.</div>';
+      output6El.innerHTML = '<div class="empty">La grille complète s\'affiche ici une fois 6 chiffres actifs.</div>';
+      count30El.textContent = '0 / 30';
+      count6El.textContent = '0 / 36';
+      list30 = [];
+      list6 = [];
+      return;
+    }
+
+    const nums = Array.from(active).sort((a,b)=>a-b);
+    list30 = [];
+    const doubles = nums.map(n => '' + n + n);
+
+    for(let i = 0; i < nums.length; i++){
+      const base = nums[i];
+      for(let j = i + 1; j < nums.length; j++){
+        const other = nums[j];
+        list30.push('' + base + other, '' + other + base);
+      }
+    }
+
+    list6 = [...list30, ...doubles];
+
+    count30El.textContent = list30.length + ' / 30';
+    count6El.textContent = list6.length + ' / 36';
+
+    output30El.innerHTML = '<div class="grid">' + list30.map(n => '<div class="num">' + n + '</div>').join('') + '</div>';
+    output6El.innerHTML = '<div class="grid">' + list6.map(n => {
+      const isDouble = n[0] === n[1];
+      return '<div class="num' + (isDouble ? ' pair' : '') + '">' + n + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function showCopied(btn){
+    btn.classList.add('done');
+    btn.textContent = 'Copié';
+    setTimeout(() => {
+      btn.classList.remove('done');
+      btn.textContent = 'Copier';
+    }, 1600);
+  }
+
+  function fallbackCopy(text, btn){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{
+      document.execCommand('copy');
+      showCopied(btn);
+    }catch(e){
+      btn.textContent = 'Copie impossible';
+      setTimeout(() => { btn.textContent = 'Copier'; }, 1600);
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copyList(list, btn){
+    if(list.length === 0) return;
+    const text = list.join(', ');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
+    } else {
+      fallbackCopy(text, btn);
+    }
+  }
+
+  copyBtn30.addEventListener('click', () => copyList(list30, copyBtn30));
+  copyBtn6.addEventListener('click', () => copyList(list6, copyBtn6));
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    active = new Set([0,1,2,3,4,5,6,7,8,9]);
+    render();
+  });
+
+  document.getElementById('autoBtn').addEventListener('click', () => {
+    const all = [0,1,2,3,4,5,6,7,8,9];
+    for(let i = all.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [all[i], all[j]] = [all[j], all[i]];
+    }
+    active = new Set(all.slice(4));
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

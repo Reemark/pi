@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choisir une application</title>
+<style>
+  :root{
+    --bg: #F6F4EE;
+    --panel: #FFFFFF;
+    --line: #E6E1D3;
+    --ink: #1E2320;
+    --ink-dim: #767468;
+    --gold: #A8781F;
+    --gold-bg: #FBF0D9;
+    --teal: #0E7A6E;
+    --teal-bg: #E1F4F0;
+    --shadow: 0 1px 2px rgba(30,35,32,.04), 0 8px 20px rgba(30,35,32,.04);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:36px 16px;
+  }
+  .app{width:100%;max-width:460px;}
+  header{text-align:center;margin-bottom:32px;}
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+    margin:0 0 10px;
+  }
+  h1{
+    font-size:26px;
+    margin:0 0 10px;
+    font-weight:700;
+    letter-spacing:-.015em;
+  }
+  .sub{
+    font-size:14px;
+    color:var(--ink-dim);
+    margin:0;
+    line-height:1.6;
+  }
+  .choices{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  a.card{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px 20px;
+    box-shadow:var(--shadow);
+    transition:transform .1s ease, border-color .15s ease;
+  }
+  a.card:hover{transform:translateY(-2px);border-color:var(--gold);}
+  a.card:active{transform:scale(.99);}
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:14px;
+  }
+  .tag.p2{background:var(--gold-bg);color:var(--gold);}
+  .tag.p3{background:var(--teal-bg);color:var(--teal);}
+  .card h2{
+    font-size:17px;
+    margin:0 0 6px;
+    font-weight:700;
+  }
+  .card p{
+    font-size:13px;
+    color:var(--ink-dim);
+    margin:0;
+    line-height:1.55;
+  }
+  .go{
+    margin-top:14px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .card.p3 .go{color:var(--teal);}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <p class="eyebrow">Deux applications</p>
+    <h1>Choisis ton outil</h1>
+    <p class="sub">Sélectionne P2 ou P3 pour ouvrir l'application correspondante.</p>
+  </header>
+
+  <div class="choices">
+    <a class="card p2" href="grille-combinaisons.html">
+      <span class="tag p2">P2</span>
+      <h2>Grille de combinaisons</h2>
+      <p>Décoche 4 chiffres sur 10, obtiens les 30 combinaisons et les 36 numéros avec les doubles.</p>
+      <span class="go">Ouvrir P2 &#8594;</span>
+    </a>
+
+    <a class="card p3" href="table-des-miroirs.html">
+      <span class="tag p3">P3</span>
+      <h2>Table des miroirs</h2>
+      <p>Saisis 3 chiffres dont un 0 ou un 5, obtiens le Bloc 1 puis toutes les permutations en Bloc 2.</p>
+      <span class="go">Ouvrir P3 &#8594;</span>
+    </a>
+  </div>
+</div>
+</body>
+</html>
