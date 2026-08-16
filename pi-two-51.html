@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PI TWO 51</title>
+<style>
+  :root{
+    --bg: #F6F4EE;
+    --panel: #FFFFFF;
+    --line: #E6E1D3;
+    --ink: #1E2320;
+    --ink-dim: #767468;
+    --gold: #A8781F;
+    --gold-bg: #FBF0D9;
+    --teal: #0E7A6E;
+    --teal-bg: #E1F4F0;
+    --rose: #B0436B;
+    --rose-bg: #FBE7EE;
+    --shadow: 0 1px 2px rgba(30,35,32,.04), 0 8px 20px rgba(30,35,32,.04);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:36px 16px 80px;
+  }
+  .app{width:100%;max-width:480px;}
+  header{margin-bottom:22px;}
+  .eyebrow{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin:0 0 8px;
+  }
+  h1{font-size:26px;margin:0 0 8px;font-weight:700;letter-spacing:-.015em;}
+  .sub{font-size:14px;color:var(--ink-dim);margin:0;line-height:1.6;}
+
+  .digit-inputs{
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+  }
+  .digit-inputs label{
+    display:block;
+    font-size:11px;
+    font-weight:700;
+    color:var(--ink-dim);
+    text-align:center;
+    margin-bottom:6px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  .digit-inputs input{
+    width:100%;
+    aspect-ratio:1;
+    border-radius:14px;
+    border:1.5px solid var(--line);
+    background:var(--panel);
+    box-shadow:var(--shadow);
+    text-align:center;
+    font-size:26px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    color:var(--gold);
+    font-family:inherit;
+  }
+  .digit-inputs input:focus{outline:none;border-color:var(--gold);}
+  .digit-inputs input.filled{background:var(--gold-bg);border-color:var(--gold);}
+
+  .actions{display:flex;gap:10px;margin-top:16px;}
+  .actions button{
+    flex:1;padding:11px 0;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink-dim);font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .actions button:hover{color:var(--ink);border-color:#C9C4B0;}
+
+  section.result{margin-top:30px;}
+  .block{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px;
+    box-shadow:var(--shadow);
+    margin-bottom:14px;
+  }
+  .block-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+    gap:10px;
+  }
+  .block-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .block-title .badge{
+    width:32px;height:32px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px;
+    background:var(--gold-bg);color:var(--gold);
+  }
+  .block:nth-of-type(2) .badge{background:var(--teal-bg);color:var(--teal);}
+  .block:nth-of-type(3) .badge{background:var(--rose-bg);color:var(--rose);}
+  .block-title h2{font-size:15px;margin:0;font-weight:700;}
+  .block-title p{font-size:11.5px;color:var(--ink-dim);margin:2px 0 0;}
+  .count{font-size:12px;color:var(--ink-dim);white-space:nowrap;}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:7px;
+  }
+  .num{
+    padding:9px 0;
+    border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;
+    background:#F2EFE5;border:1px solid var(--line);color:var(--ink);
+  }
+  .num.double{background:var(--gold-bg);border-color:var(--gold);color:var(--gold);}
+  .empty-block{font-size:12.5px;color:var(--ink-dim);}
+  .removed{
+    margin-top:10px;
+    font-size:11.5px;
+    color:var(--ink-dim);
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+  }
+  .removed b{color:var(--ink);}
+
+  .total{
+    margin-top:20px;
+    padding:16px;
+    border-radius:16px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .total-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+  }
+  .total-head h2{font-size:15px;margin:0;font-weight:700;}
+  .copy-btn{
+    display:flex;align-items:center;gap:6px;
+    padding:9px 16px;border-radius:10px;
+    border:1px solid var(--gold);background:var(--gold-bg);color:var(--gold);
+    font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .copy-btn:hover{background:#F5E5BF;}
+  .copy-btn.done{border-color:var(--teal);background:var(--teal-bg);color:var(--teal);}
+
+  .empty-state{
+    padding:44px 16px;text-align:center;color:var(--ink-dim);font-size:13px;
+    border:1px dashed var(--line);border-radius:16px;background:var(--panel);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <p class="eyebrow">PI TWO 51</p>
+    <h1>Saisis jusqu'à 3 chiffres</h1>
+    <p class="sub">Chaque chiffre génère ses pick 2 (0 à 9). À chaque nouveau chiffre, les doublons déjà sortis sont retirés automatiquement.</p>
+  </header>
+
+  <div class="digit-inputs">
+    <div><label>Chiffre 1</label><input id="d1" inputmode="numeric" maxlength="1"></div>
+    <div><label>Chiffre 2</label><input id="d2" inputmode="numeric" maxlength="1"></div>
+    <div><label>Chiffre 3</label><input id="d3" inputmode="numeric" maxlength="1"></div>
+  </div>
+
+  <div class="actions">
+    <button id="resetBtn">Réinitialiser</button>
+  </div>
+
+  <section class="result" id="resultSection">
+    <div class="empty-state" id="emptyState">Saisis un premier chiffre pour générer ses pick 2.</div>
+    <div id="blocks"></div>
+
+    <div class="total" id="totalBox" style="display:none;">
+      <div class="total-head">
+        <h2>Total sans doublons</h2>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="count" id="totalCount">0</span>
+          <button class="copy-btn" id="copyAll">Copier tout</button>
+        </div>
+      </div>
+      <div class="grid" id="totalGrid"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const inputs = ['d1','d2','d3'].map(id => document.getElementById(id));
+  const blocksEl = document.getElementById('blocks');
+  const emptyState = document.getElementById('emptyState');
+  const totalBox = document.getElementById('totalBox');
+  const totalGrid = document.getElementById('totalGrid');
+  const totalCount = document.getElementById('totalCount');
+  const copyAllBtn = document.getElementById('copyAll');
+  const resetBtn = document.getElementById('resetBtn');
+
+  function pick2For(d){
+    const items = [];
+    for(let other = 0; other <= 9; other++){
+      if(other === d){
+        items.push('' + d + d);
+      } else {
+        items.push('' + d + other, '' + other + d);
+      }
+    }
+    return items;
+  }
+
+  function getDigits(){
+    return inputs
+      .map(i => i.value.trim())
+      .filter(v => /^\d$/.test(v))
+      .map(Number);
+  }
+
+  function render(){
+    const digits = [];
+    inputs.forEach(i => {
+      if(/^\d$/.test(i.value.trim())){
+        i.classList.add('filled');
+        digits.push(Number(i.value.trim()));
+      } else {
+        i.classList.remove('filled');
+      }
+    });
+
+    if(digits.length === 0){
+      emptyState.style.display = 'block';
+      blocksEl.innerHTML = '';
+      totalBox.style.display = 'none';
+      return;
+    }
+
+    emptyState.style.display = 'none';
+
+    const seen = new Set();
+    const blocksHtml = [];
+    let allFinal = [];
+
+    digits.forEach((d, idx) => {
+      const raw = pick2For(d);
+      const kept = [];
+      const removed = [];
+      raw.forEach(n => {
+        if(seen.has(n)){
+          removed.push(n);
+        } else {
+          seen.add(n);
+          kept.push(n);
+        }
+      });
+      allFinal = allFinal.concat(kept);
+
+      const chips = kept.map(n => {
+        const isDouble = n[0] === n[1];
+        return '<div class="num' + (isDouble ? ' double' : '') + '">' + n + '</div>';
+      }).join('');
+
+      const removedHtml = removed.length
+        ? '<div class="removed">' + removed.length + ' doublon' + (removed.length > 1 ? 's' : '') + ' retiré' + (removed.length > 1 ? 's' : '') + ' (déjà sorti' + (removed.length > 1 ? 's' : '') + ' avec ' + digits.slice(0, idx).join(', ') + ') : <b>' + removed.join(', ') + '</b></div>'
+        : '';
+
+      blocksHtml.push(
+        '<div class="block">' +
+          '<div class="block-head">' +
+            '<div class="block-title">' +
+              '<span class="badge">' + d + '</span>' +
+              '<div><h2>Pick 2 du ' + d + '</h2><p>' + kept.length + ' numéro' + (kept.length > 1 ? 's' : '') + ' retenus</p></div>' +
+            '</div>' +
+          '</div>' +
+          (kept.length ? '<div class="grid">' + chips + '</div>' : '<p class="empty-block">Tout était déjà présent dans les blocs précédents.</p>') +
+          removedHtml +
+        '</div>'
+      );
+    });
+
+    blocksEl.innerHTML = blocksHtml.join('');
+
+    totalCount.textContent = allFinal.length;
+    totalGrid.innerHTML = allFinal.map(n => {
+      const isDouble = n[0] === n[1];
+      return '<div class="num' + (isDouble ? ' double' : '') + '">' + n + '</div>';
+    }).join('');
+    totalBox.style.display = 'block';
+
+    copyAllBtn.classList.remove('done');
+    copyAllBtn.textContent = 'Copier tout';
+    copyAllBtn.dataset.list = allFinal.join(', ');
+  }
+
+  inputs.forEach((input, index) => {
+    input.addEventListener('input', () => {
+      input.value = input.value.replace(/\D/g, '').slice(-1);
+      if(input.value && index < inputs.length - 1){
+        inputs[index + 1].focus();
+      }
+      render();
+    });
+    input.addEventListener('keydown', (e) => {
+      if(e.key === 'Backspace' && !input.value && index > 0){
+        inputs[index - 1].focus();
+      }
+    });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    inputs.forEach(i => { i.value = ''; i.classList.remove('filled'); });
+    inputs[0].focus();
+    render();
+  });
+
+  function showCopied(){
+    copyAllBtn.classList.add('done');
+    copyAllBtn.textContent = 'Copié';
+    setTimeout(() => {
+      copyAllBtn.classList.remove('done');
+      copyAllBtn.textContent = 'Copier tout';
+    }, 1600);
+  }
+
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{
+      document.execCommand('copy');
+      showCopied();
+    }catch(e){
+      copyAllBtn.textContent = 'Copie impossible';
+      setTimeout(() => { copyAllBtn.textContent = 'Copier tout'; }, 1600);
+    }
+    document.body.removeChild(ta);
+  }
+
+  copyAllBtn.addEventListener('click', () => {
+    const text = copyAllBtn.dataset.list || '';
+    if(!text) return;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showCopied).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
