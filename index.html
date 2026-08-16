@@ -15,6 +15,8 @@
     --gold-bg: #FBF0D9;
     --teal: #0E7A6E;
     --teal-bg: #E1F4F0;
+    --rose: #B0436B;
+    --rose-bg: #FBE7EE;
     --shadow: 0 1px 2px rgba(30,35,32,.04), 0 8px 20px rgba(30,35,32,.04);
   }
   *{box-sizing:border-box;}
@@ -82,6 +84,7 @@
   }
   .tag.p2{background:var(--gold-bg);color:var(--gold);}
   .tag.p3{background:var(--teal-bg);color:var(--teal);}
+  .tag.p4{background:var(--rose-bg);color:var(--rose);}
   .card h2{
     font-size:17px;
     margin:0 0 6px;
@@ -103,14 +106,15 @@
     gap:6px;
   }
   .card.p3 .go{color:var(--teal);}
+  .card.p4 .go{color:var(--rose);}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <p class="eyebrow">Deux applications</p>
+    <p class="eyebrow">Trois applications</p>
     <h1>Choisis ton outil</h1>
-    <p class="sub">Sélectionne P2 ou P3 pour ouvrir l'application correspondante.</p>
+    <p class="sub">Sélectionne P2, P3 ou PI TWO 51 pour ouvrir l'application correspondante.</p>
   </header>
 
   <div class="choices">
@@ -126,6 +130,13 @@
       <h2>Table des miroirs</h2>
       <p>Saisis 3 chiffres dont un 0 ou un 5, obtiens le Bloc 1 puis toutes les permutations en Bloc 2.</p>
       <span class="go">Ouvrir P3 &#8594;</span>
+    </a>
+
+    <a class="card p4" href="pi-two-51.html">
+      <span class="tag p4">P4</span>
+      <h2>PI TWO 51</h2>
+      <p>Saisis jusqu'à 3 chiffres et génère leurs pick 2, avec retrait automatique des doublons déjà sortis.</p>
+      <span class="go">Ouvrir PI TWO 51 &#8594;</span>
     </a>
   </div>
 </div>
